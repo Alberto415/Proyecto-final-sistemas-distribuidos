@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  microservicio:
+    build: ./microservicio
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./fragmentos_recibidos:/app/fragmentos_recibidos
+      - ./static:/app/static
+    networks:
+      - red_local
+
+  nodo1:
+    build:
+      context: ./nodos
+    command: python nodo1.py
+    volumes:
+      - ./fragmentos:/app/fragmentos
+      - ./fragmentos_recibidos:/app/fragmentos_recibidos
+    networks:
+      - red_local
+
+  nodo2:
+    build:
+      context: ./nodos
+    command: python nodo2.py
+    volumes:
+      - ./fragmentos:/app/fragmentos
+      - ./fragmentos_recibidos:/app/fragmentos_recibidos
+    networks:
+      - red_local
+
+networks:
+  red_local:
+    driver: bridge

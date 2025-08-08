@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Video Reensamblado</title>
+</head>
+<body>
+    <h2>Vista del video procesado</h2>
+
+    {% if video %}
+        <video width="640" height="360" controls autoplay>
+            <source src="{{ url_for('static', filename=video) }}" type="video/mp4">
+            Tu navegador no soporta el video.
+        </video>
+    {% else %}
+        <p>No se encontró el video reensamblado.</p>
+    {% endif %}
+</body>
+</html>
